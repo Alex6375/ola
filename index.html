@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>buudin.art | Budines Caseros</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; font-family: 'Poppins', sans-serif; scroll-behavior: smooth; }
+body { margin:0; background: #fff7ed; color:#333; }
+nav { background: linear-gradient(90deg, #7c2d12, #9a3412); padding:15px 25px; display:flex; justify-content:space-between; align-items:center; color:#fff; }
+.logo { font-size:28px; font-weight:600; display:flex; align-items:center; gap:10px; }
+.logo-icon { animation: girar 6s linear infinite; }
+@keyframes girar { from{transform:rotate(0deg);} to{transform:rotate(360deg);} }
+.cart { cursor:pointer; font-size:18px; }
+header.hero { max-width:1200px; margin:auto; padding:60px 20px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:20px; }
+.hero-text h1 { font-size:44px; color:#7c2d12; margin-bottom:10px; }
+.hero-text p { font-size:18px; color:#555; }
+.hero-logo { perspective:800px; }
+.budin-3d { font-size:140px; animation:giro3d 6s linear infinite; transform-style: preserve-3d; }
+@keyframes giro3d { from{transform:rotateY(0deg) rotateX(10deg);} to{transform:rotateY(360deg) rotateX(10deg);} }
+.productos { max-width:1200px; margin:auto; display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:25px; padding:20px; }
+.card { background:#fff; padding:22px; border-radius:18px; box-shadow:0 6px 18px rgba(0,0,0,0.12); text-align:center; transition: transform .3s, box-shadow .3s; }
+.card:hover { transform: translateY(-6px); box-shadow:0 12px 25px rgba(0,0,0,0.18); }
+.card h3 { margin-bottom:10px; color:#7c2d12; }
+.card select, .card button { width:100%; padding:10px; margin-top:10px; border-radius:8px; }
+.card select { border:1px solid #ccc; }
+.card button { background: linear-gradient(90deg,#ea580c,#f97316); color:#fff; border:none; cursor:pointer; font-weight:600; transition:transform .2s; }
+.card button:hover { transform:scale(1.05); }
+.info-box { max-width:1200px; margin:20px auto 60px; padding:25px; background:#fff; border-radius:18px; box-shadow:0 6px 14px rgba(0,0,0,0.1); text-align:center; font-size:15px; }
+.modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.6); justify-content:center; align-items:center; z-index:1000; }
+.modal-content { background:#fff; padding:22px; width:90%; max-width:420px; border-radius:18px; }
+.modal-content input, .modal-content select { width:100%; padding:9px; margin:7px 0; border-radius:6px; border:1px solid #ccc; }
+.close { float:right; cursor:pointer; font-size:24px; }
+.encargar { background: linear-gradient(90deg,#16a34a,#22c55e); color:#fff; border:none; padding:12px; width:100%; border-radius:10px; cursor:pointer; margin-top:12px; font-size:16px; transition: transform .2s; }
+.encargar:hover { transform: scale(1.05); }
+.whatsapp-float, .instagram-float { position: fixed; right:22px; width:60px; height:60px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:#fff; text-decoration:none; box-shadow:0 10px 20px rgba(0,0,0,0.25); z-index:2000; transition: transform .3s, box-shadow .3s; }
+.whatsapp-float:hover, .instagram-float:hover { transform: scale(1.1); box-shadow:0 14px 28px rgba(0,0,0,0.35); }
+.whatsapp-float { bottom:20px; background:#25D366; animation:pulse 2s infinite; }
+.instagram-float { bottom:90px; background: linear-gradient(45deg,#f58529,#dd2a7b,#8134af,#515bd4); }
+@keyframes pulse {0%,100%{transform:scale(1);}50%{transform:scale(1.15);}}
+</style>
+</head>
+<body>
+
+<nav>
+<div class="logo"><span class="logo-icon">🍰</span> buudin.art</div>
+<div class="cart" onclick="abrirCarrito()">🛒 (<span id="count">0</span>)</div>
+</nav>
+
+<header class="hero">
+<div class="hero-text">
+<h1>Budines Caseros</h1>
+<p>by <strong>buudin.art</strong></p>
+</div>
+<div class="hero-logo">
+<div class="budin-3d">🍰</div>
+</div>
+</header>
+
+<section class="productos">
+<div class="card">
+<h3>Budín de Limón</h3>
+<select id="limon"><option value="">Elegir tamaño</option><option value="2500">250g - $2500</option><option value="4000">500g - $4000</option></select>
+<button onclick="agregar('Budín de Limón','limon')">Agregar</button>
+</div>
+<div class="card">
+<h3>Budín de Naranja</h3>
+<select id="naranja"><option value="">Elegir tamaño</option><option value="2500">250g - $2500</option><option value="4000">500g - $4000</option></select>
+<button onclick="agregar('Budín de Naranja','naranja')">Agregar</button>
+</div>
+<div class="card">
+<h3>Budín de Vainilla</h3>
+<select id="vainilla"><option value="">Elegir tamaño</option><option value="2500">250g - $2500</option><option value="4000">500g - $4000</option></select>
+<button onclick="agregar('Budín de Vainilla','vainilla')">Agregar</button>
+</div>
+<div class="card">
+<h3>Budín con Nuez</h3>
+<select id="nuez"><option value="">Elegir tamaño</option><option value="2500">250g - $2500</option><option value="4000">500g - $4000</option></select>
+<button onclick="agregar('Budín con Nuez','nuez')">Agregar</button>
+</div>
+<div class="card">
+<h3>Budín con Chips de Chocolate</h3>
+<select id="choco"><option value="">Elegir tamaño</option><option value="2500">250g - $2500</option><option value="4000">500g - $4000</option></select>
+<button onclick="agregar('Budín con Chips de Chocolate','choco')">Agregar</button>
+</div>
+</section>
+
+<section class="info-box">
+<strong>🕒 Elaboración por encargo</strong><br><br>⏱️ Tiempo estimado: <b>2 a 3 horas</b><br>🍰 Todos los budines son <b>glaseados</b><br>🚚 Envíos disponibles <b>sin costo</b>
+</section>
+
+<div id="carrito" class="modal">
+<div class="modal-content">
+<span class="close" onclick="cerrarCarrito()">&times;</span>
+<h2>🛒 Tu pedido</h2>
+<input id="cliente" placeholder="Nombre">
+<input id="direccion" placeholder="Dirección">
+<label>¿Para cuándo?</label>
+<input id="fecha" type="date">
+<select id="pago"><option value="">Método de pago</option><option>Efectivo</option><option>Transferencia</option></select>
+<ul id="lista"></ul>
+<p>Total: $<span id="total">0</span></p>
+<button class="encargar" onclick="enviarWhatsApp()">Encargar por WhatsApp</button>
+</div>
+</div>
+
+<a href="https://wa.me/5493454932063" target="_blank" class="whatsapp-float">💬</a>
+<a href="https://www.instagram.com/buudin.art" target="_blank" class="instagram-float">📸</a>
+
+<script>
+let carrito = [];
+function agregar(nombre, id) {
+  const select = document.getElementById(id);
+  const precio = select.value;
+  if (!precio) { alert('Elegí un tamaño'); return; }
+  const texto = select.options[select.selectedIndex].text;
+  carrito.push({ nombre: `${nombre} (${texto})`, precio: Number(precio) });
+  actualizarCarrito();
+}
+function actualizarCarrito() {
+  const lista = document.getElementById('lista'); lista.innerHTML = '';
+  let total = 0;
+  carrito.forEach((item, i) => {
+    total += item.precio;
+    const li = document.createElement('li');
+    li.innerHTML = `${item.nombre} - $${item.precio} <button onclick="eliminar(${i})">❌</button>`;
+    lista.appendChild(li);
+  });
+  document.getElementById('total').textContent = total;
+  document.getElementById('count').textContent = carrito.length;
+}
+function eliminar(i) { carrito.splice(i, 1); actualizarCarrito(); }
+function abrirCarrito() { document.getElementById('carrito').style.display = 'flex'; }
+function cerrarCarrito() { document.getElementById('carrito').style.display = 'none'; }
+function enviarWhatsApp() {
+  if(carrito.length===0){ alert('El carrito está vacío'); return; }
+  const nombre = document.getElementById('cliente').value || 'Cliente';
+  const direccion = document.getElementById('direccion').value || 'No especificada';
+  const fecha = document.getElementById('fecha').value || 'A coordinar';
+  const pago = document.getElementById('pago').value || 'No especificado';
+  let mensaje = `Hola, soy ${nombre}%0A📍 Dirección: ${direccion}%0A📅 Para el día: ${fecha}%0A💳 Pago: ${pago}%0A🚚 Envío sin costo%0A%0APedido:%0A`;
+  carrito.forEach(item => { mensaje += `- ${item.nombre} ($${item.precio})%0A`; });
+  window.open(`https://wa.me/5493454932063?text=${mensaje}`, '_blank');
+}
+</script>
+
+</body>
+</html>
